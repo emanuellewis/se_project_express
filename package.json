@@ -1,0 +1,40 @@
+{
+  "name": "se_project_express",
+  "version": "1.0.0",
+  "description": "WTWR Back-End",
+  "keywords": [
+    "TripleTen",
+    "Emanuel",
+    "Lewis"
+  ],
+  "homepage": "https://github.com/emanuellewis/se_project_express#readme",
+  "bugs": {
+    "url": "https://github.com/emanuellewis/se_project_express/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emanuellewis/se_project_express.git"
+  },
+  "license": "ISC",
+  "author": "Emanuel Lewis",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "npx eslint",
+    "dev": "nodemon app.js",
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongoose": "^8.24.5"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^8.10.2",
+    "eslint-plugin-import": "^2.32.0",
+    "nodemon": "^3.1.14",
+    "prettier": "^2.8.8"
+  }
+}
