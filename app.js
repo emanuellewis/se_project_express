@@ -1,6 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const mainRouter = require("./routes/index");
+const mainRouter = require("./routes/index"); // Pasa por Index asi se tienen todas las rutas a traves de un solo file, asi todo se controla fuera de APP.JS
 
 const app = express();
 const { PORT = 3001 } = process.env;
@@ -10,8 +10,11 @@ mongoose
   .then(() => {
     console.log(`Connected to the DB`);
   })
-  .catch(console.error);
+  .catch((err) => {
+    console.log(err);
+  });
 
+app.use(express.json());
 app.use("/", mainRouter);
 
 app.listen(PORT, () => {
