@@ -1,61 +1,69 @@
-const clothingItem = require("../models/clothingItem.js");
+const clothingItem = require("../models/clothingItem");
+const { OK, CREATED, NO_CONTENT, handleError } = require("../utils/errors");
 
 const createItem = (req, res) => {
-  console.log(req.body);
-  console.log(req.user);
-
   const { name, weather, imageUrl } = req.body;
 
   clothingItem
-    .create({ name, weather, imageUrl, owner: req.body._id })
+    .create({ name, weather, imageUrl, owner: req.user._id })
     .then((item) => {
-      res.status(201).send({ data: item });
+      res.status(CREATED).send({ data: item });
     })
-    .catch((err) => {
-      if (err.name === "ValidationError") {
-        return res.status(400).send({ message: err.message });
-      }
-      return res.status(500).send({ message: err.message });
-    });
+    .catch((err) => handleError(err, res));
 };
 
 const getItem = (req, res) => {
   clothingItem
     .find({})
     .then((items) => {
-      res.status(200).send(items);
+      res.status(OK).send(items);
     })
-    .catch((err) => {
-      res.status(500).send({ message: err.message });
-    });
-};
-
-const updateItem = (req, res) => {
-  const { itemId } = req.params;
-  const { imageUrl } = req.body;
-
-  clothingItem
-    .findByIdAndUpdate(itemId, { $set: { imageUrl } })
-    .orFail()
-    .then((item) => {
-      res.status(200).send({ data: item });
-    })
-    .catch((err) => {
-      res.status(500).send({ message: err.message });
-    });
+    .catch((err) => handleError(err, res));
 };
 
 const deleteItem = (req, res) => {
   const { itemId } = req.params;
 
-  console.log(itemId);
   clothingItem
     .findByIdAndDelete(itemId)
     .orFail()
-    .then((item) => res.status(204).send({}))
-    .catch((err) => {
-      res.status(500).send({ message: err.message });
-    });
+    .then(() => res.status(OK).send())
+    .catch((err) => handleError(err, res));
 };
 
-module.exports = { createItem, getItem, updateItem, deleteItem };
+const likeItem = (req, res) => {
+  const { itemId } = req.params;
+
+  clothingItem
+    .findByIdAndUpdate(
+      itemId,
+      { $addToSet: { likes: req.user._id } },
+      { new: true }
+    )
+    .orFail()
+    .then((item) => res.status(OK).send({ data: item }))
+    .catch((err) => handleError(err, res));
+};
+
+const unlikeItem = (req, res) => {
+  const { itemId } = req.params;
+
+  clothingItem
+    .findByIdAndUpdate(
+      itemId,
+      { $pull: { likes: req.user._id } },
+      { new: true }
+    )
+    .orFail()
+    .then((item) => res.status(OK).send({ data: item }))
+    .catch((err) => handleError(err, res));
+};
+
+module.exports = {
+  createItem,
+  getItem,
+  deleteItem,
+  handleError,
+  likeItem,
+  unlikeItem,
+};

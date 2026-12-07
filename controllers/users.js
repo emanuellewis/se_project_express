@@ -1,32 +1,22 @@
 const user = require("../models/user");
+const { OK, CREATED, handleError } = require("../utils/errors");
 
-// GET /users
 const getUsers = (req, res) => {
   user
     .find({})
-    .then((users) => res.status(200).send(users))
-    .catch((err) => {
-      console.error(err);
-      return res.status(500).send({ message: err.message });
-    });
+    .then((users) => res.status(OK).send(users))
+    .catch((err) => handleError(err, res));
 };
 
 const createUser = (req, res) => {
   const { name, avatar } = req.body;
-  console.error(name, avatar);
 
   user
     .create({ name, avatar })
     .then((newUser) => {
-      res.status(201).send(newUser);
+      res.status(CREATED).send(newUser);
     })
-    .catch((err) => {
-      console.error(err);
-      if (err.name === "ValidationError") {
-        return res.status(400).send({ message: err.message });
-      }
-      return res.status(500).send({ message: err.message });
-    });
+    .catch((err) => handleError(err, res));
 };
 
 const getUser = (req, res) => {
@@ -35,20 +25,9 @@ const getUser = (req, res) => {
     .findById(userId)
     .orFail()
     .then((foundUser) => {
-      res.status(200).send(foundUser);
+      res.status(OK).send(foundUser);
     })
-    .catch((err) => {
-      console.error(err);
-      if (err.name === "CastError") {
-        return res.status(400).send({ message: err.message });
-      }
-      if (err.name === "DocumentNotFoundError") {
-        return res.status(404).send({ message: err.message });
-      }
-      return res.status(500).send({ message: err.message });
-    });
+    .catch((err) => handleError(err, res));
 };
 
 module.exports = { getUsers, createUser, getUser };
-
-// console.log(err.name); Este lo usamos para ir testeando los errorres y poder saber cuales son los errores de los que necesitamos encargarnos

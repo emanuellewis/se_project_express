@@ -1,6 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const mainRouter = require("./routes/index"); // Pasa por Index asi se tienen todas las rutas a traves de un solo file, asi todo se controla fuera de APP.JS
+const mainRouter = require("./routes/index");
 
 const app = express();
 const { PORT = 3001 } = process.env;
@@ -8,15 +8,23 @@ const { PORT = 3001 } = process.env;
 mongoose
   .connect("mongodb://127.0.0.1:27017/wtwe_db")
   .then(() => {
+    // eslint-disable-next-line no-console
     console.log(`Connected to the DB`);
   })
   .catch((err) => {
-    console.log(err);
+    console.error(err);
   });
 
 app.use(express.json());
+
+app.use((req, res, next) => {
+  req.user = { _id: "5d8b8592978f8bd833ca8133" };
+  next();
+});
+
 app.use("/", mainRouter);
 
 app.listen(PORT, () => {
+  // eslint-disable-next-line no-console
   console.log(`App listening at port ${PORT}`);
 });
