@@ -6,6 +6,9 @@ const NOT_FOUND = 404;
 const INTERNAL_SERVER_ERROR = 500;
 
 const handleError = (err, res) => {
+  // Usandolo para que el debug sea mas facil de hacer
+  console.error(err);
+
   if (err.name === "ValidationError" || err.name === "CastError") {
     return res.status(BAD_REQUEST).send({ message: "Invalid data provided" });
   }

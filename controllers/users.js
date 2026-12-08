@@ -16,7 +16,10 @@ const createUser = (req, res) => {
     .then((newUser) => {
       res.status(CREATED).send(newUser);
     })
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      console.error(err);
+      handleError(err, res);
+    });
 };
 
 const getUser = (req, res) => {
@@ -27,7 +30,10 @@ const getUser = (req, res) => {
     .then((foundUser) => {
       res.status(OK).send(foundUser);
     })
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      console.error(err);
+      handleError(err, res);
+    });
 };
 
 module.exports = { getUsers, createUser, getUser };

@@ -9,7 +9,9 @@ const createItem = (req, res) => {
     .then((item) => {
       res.status(CREATED).send({ data: item });
     })
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      handleError(err, res);
+    });
 };
 
 const getItem = (req, res) => {
@@ -18,7 +20,9 @@ const getItem = (req, res) => {
     .then((items) => {
       res.status(OK).send(items);
     })
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      handleError(err, res);
+    });
 };
 
 const deleteItem = (req, res) => {
@@ -28,7 +32,9 @@ const deleteItem = (req, res) => {
     .findByIdAndDelete(itemId)
     .orFail()
     .then(() => res.status(OK).send())
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      handleError(err, res);
+    });
 };
 
 const likeItem = (req, res) => {
@@ -42,7 +48,9 @@ const likeItem = (req, res) => {
     )
     .orFail()
     .then((item) => res.status(OK).send({ data: item }))
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      handleError(err, res);
+    });
 };
 
 const unlikeItem = (req, res) => {
@@ -56,7 +64,9 @@ const unlikeItem = (req, res) => {
     )
     .orFail()
     .then((item) => res.status(OK).send({ data: item }))
-    .catch((err) => handleError(err, res));
+    .catch((err) => {
+      handleError(err, res);
+    });
 };
 
 module.exports = {
