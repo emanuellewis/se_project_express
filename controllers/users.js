@@ -31,7 +31,6 @@ const getUser = (req, res) => {
       res.status(OK).send(foundUser);
     })
     .catch((err) => {
-      console.error(err);
       handleError(err, res);
     });
 };

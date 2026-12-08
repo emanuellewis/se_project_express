@@ -31,7 +31,7 @@ const deleteItem = (req, res) => {
   clothingItem
     .findByIdAndDelete(itemId)
     .orFail()
-    .then(() => res.status(OK).send())
+    .then(() => res.status(OK).send({ data: item }))
     .catch((err) => {
       handleError(err, res);
     });

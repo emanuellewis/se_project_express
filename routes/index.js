@@ -1,18 +1,13 @@
 const router = require("express").Router();
 const userRouter = require("./users");
 const clothingItems = require("./clothingItems");
+const { NOT_FOUND } = require("../utils/errors");
 
 router.use("/users", userRouter);
 router.use("/items", clothingItems);
 
 router.use((req, res) => {
-  res
-    .status(500)
-    .send({ message: "Router not found" })
-    .catch((err) => {
-      console.error(err);
-      res.status(500).send({ message: err.message });
-    });
+  res.status(NOT_FOUND).send({ message: "Requested resource not found" });
 });
 
 module.exports = router;
