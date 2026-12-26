@@ -1,10 +1,10 @@
 const router = require("express").Router();
-const { getUsers, createUser, getUser } = require("../controllers/users");
+const { getCurrentUser, updateUser } = require("../controllers/users");
+const auth = require("../middlewares/auth");
 
-// En Index.js hay una "funcion" la cual agrega el "/users" a todo entonces en las rutas que hay aqui no es necesario agreagar esos datos ya que vienen por default, asi que la ruta "/users" aqui seria solamente "/" por lo mensionado arriba. esto es una manera de reafactorizar el codigo, ese simple detalle evita tener que repetir el "/users" en todas las rutas declaradas
-
-router.get("/", getUsers);
-router.get("/:userId", getUser);
-router.post("/", createUser);
+// index.js agrega el prefijo /users. auth identifica al usuario antes del controlador.
+// GET /users/me obtiene el perfil; PATCH /users/me modifica el suyo.
+router.get("/me", auth, getCurrentUser);
+router.patch("/me", auth, updateUser);
 
 module.exports = router;

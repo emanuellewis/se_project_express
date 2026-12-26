@@ -9,6 +9,10 @@ node_modules
 # Optional npm cache directory
 .npm
 
+# Local environment files can contain secrets.
+.env
+.env.*
+
 # System files and IDE settings folders
 .DS_Store
 .idea
