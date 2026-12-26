@@ -1,7 +1,7 @@
+const validator = require("validator");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const user = require("../models/user");
-const validator = require("validator");
 const { JWT_SECRET } = require("../utils/config");
 const { OK, CREATED, BAD_REQUEST, handleError } = require("../utils/errors");
 
@@ -55,7 +55,6 @@ const login = (req, res) => {
     .catch((err) => handleError(err, res));
 };
 
-// El middleware de autenticacion aporta req.user._id a las rutas protegidas.
 const getCurrentUser = (req, res) =>
   user
     .findById(req.user._id)
@@ -63,8 +62,6 @@ const getCurrentUser = (req, res) =>
     .then((foundUser) => res.status(OK).send(foundUser))
     .catch((err) => handleError(err, res));
 
-// Solo permitimos editar name y avatar; el cliente no puede cambiar el ID,
-// email, password u otros campos usando esta ruta.
 const updateUser = (req, res) => {
   const { name, avatar } = req.body || {};
   const updates = {};
@@ -87,7 +84,6 @@ const updateUser = (req, res) => {
     return res.status(BAD_REQUEST).send({ message: "Invalid data provided" });
   }
 
-  // new devuelve el perfil actualizado; runValidators comprueba los cambios.
   return user
     .findByIdAndUpdate(req.user._id, updates, {
       new: true,

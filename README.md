@@ -50,4 +50,4 @@ Errors use JSON with a `message` field and the appropriate HTTP status
 The root `sprint.txt` file contains `13` for the Sprint 13 GitHub Actions tests.
 Test the endpoints locally with the [Sprint 13 Postman collection](https://www.postman.com/tripleten-tests-team/tripleten-se-projects-tests/collection/u1p6ghb/sprint-13-tests).
 
-[Pitch Video](https://tu-enlace-aqui)
+[Planning to add the pich video on Saturday, send it now to check how I'm doing it now with the proyect]()
