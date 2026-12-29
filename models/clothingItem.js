@@ -26,22 +26,18 @@ const clothingItem = new mongoose.Schema({
     },
   },
 
-  // El propietario proviene del JWT del usuario que crea la prenda.
-  // No generamos un ObjectId ficticio como valor predeterminado.
   owner: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "user",
     required: true,
   },
 
-  // Los likes comienzan vacios; cada elemento referencia un usuario.
   likes: {
     type: [{ type: mongoose.Schema.Types.ObjectId, ref: "user" }],
     required: true,
     default: [],
   },
 
-  // La fecha se genera cuando se crea la prenda.
   createdAt: {
     type: Date,
     required: true,

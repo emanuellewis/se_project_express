@@ -46,7 +46,6 @@ const login = (req, res) => {
   return user
     .findUserByCredentials(email, password)
     .then((foundUser) => {
-      // El token contiene solo el identificador, no la contrasena ni el correo.
       const token = jwt.sign({ _id: foundUser._id }, JWT_SECRET, {
         expiresIn: "7d",
       });
