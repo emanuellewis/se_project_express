@@ -9,7 +9,6 @@ const CONFLICT = 409;
 const INTERNAL_SERVER_ERROR = 500;
 
 const handleError = (err, res) => {
-  // Errores de validacion de Mongoose, identificadores invalidos o JSON corrupto.
   if (
     err.name === "ValidationError" ||
     err.name === "CastError" ||
@@ -24,14 +23,12 @@ const handleError = (err, res) => {
       .send({ message: "Requested resource not found" });
   }
 
-  // MongoDB utiliza 11000 cuando se intenta repetir un campo unico.
   if (err.code === 11000) {
     return res
       .status(CONFLICT)
       .send({ message: "A user with this email already exists" });
   }
 
-  // Los controladores y el middleware pueden asignar un estado a sus errores.
   if (
     [BAD_REQUEST, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT].includes(
       err.statusCode
@@ -40,8 +37,6 @@ const handleError = (err, res) => {
     return res.status(err.statusCode).send({ message: err.message });
   }
 
-  // Solo los fallos inesperados se registran en la consola del servidor.
-  // El cliente recibe un mensaje generico, sin detalles privados del servidor.
   console.error(err);
   return res
     .status(INTERNAL_SERVER_ERROR)
